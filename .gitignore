@@ -1,0 +1,26 @@
+# Secrets et configuration locale / secrets and local config
+.env
+.env.*
+!.env.example
+powershell/config/*.psd1
+!powershell/config/config.example.psd1
+*.pfx
+*.p12
+*.cer
+*.pem
+*.key
+
+# Journaux et rapports générés / generated logs and reports
+logs/
+reports/
+testResults.xml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Système / OS
+.DS_Store
