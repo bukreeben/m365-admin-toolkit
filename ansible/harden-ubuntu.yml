@@ -1,0 +1,13 @@
+---
+# Skeleton: the hardening roles (SSH, ufw, fail2ban, unattended-upgrades, time sync)
+# arrive in milestone 6, tested against an Ubuntu 24.04 container in CI.
+- name: Harden Ubuntu servers
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Check the target runs Ubuntu
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] == 'Ubuntu'
+        fail_msg: This playbook only supports Ubuntu.
