@@ -1,0 +1,22 @@
+[project]
+name = "m365-admin-toolkit-python"
+version = "0.1.0"
+description = "Python tools of m365-admin-toolkit (backup checks)."
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["python"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "PTH"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["python"]
+pythonpath = ["python"]
+addopts = "-ra --strict-markers"
