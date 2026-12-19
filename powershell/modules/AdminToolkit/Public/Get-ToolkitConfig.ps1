@@ -45,17 +45,23 @@ function Get-ToolkitConfig {
         CertificateThumbprint = @{ Pattern = '^[0-9a-fA-F]{40}$'; Hint = '40 hexadecimal characters' }
     }
 
-    $problems = foreach ($key in $rules.Keys) {
+    $problems = [System.Collections.Generic.List[string]]::new()
+    foreach ($key in $rules.Keys) {
         $value = $data[$key]
         if ([string]::IsNullOrWhiteSpace([string] $value)) {
-            "$key is missing"
+            $problems.Add("$key is missing")
         }
         elseif ([string] $value -notmatch $rules[$key].Pattern) {
-            "$key must be $($rules[$key].Hint)"
+            $problems.Add("$key must be $($rules[$key].Hint)")
         }
     }
 
-    if ($problems) {
+    $exchangeOrganization = [string] $data['ExchangeOrganization']
+    if ($exchangeOrganization -and $exchangeOrganization -notmatch '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$') {
+        $problems.Add('ExchangeOrganization must be a domain such as contoso.onmicrosoft.com')
+    }
+
+    if ($problems.Count) {
         throw "Invalid configuration in '$Path': $($problems -join '; ')."
     }
 
@@ -64,6 +70,7 @@ function Get-ToolkitConfig {
         TenantId              = [string] $data['TenantId']
         ClientId              = [string] $data['ClientId']
         CertificateThumbprint = ([string] $data['CertificateThumbprint']).ToUpperInvariant()
+        ExchangeOrganization  = if ($exchangeOrganization) { $exchangeOrganization } else { $null }
         LogDirectory          = if ($data['LogDirectory']) { [string] $data['LogDirectory'] } else { Join-Path -Path $root -ChildPath 'logs' }
         ReportDirectory       = if ($data['ReportDirectory']) { [string] $data['ReportDirectory'] } else { Join-Path -Path $root -ChildPath 'reports' }
         Path                  = (Resolve-Path -Path $Path).Path
