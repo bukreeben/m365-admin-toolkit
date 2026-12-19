@@ -8,7 +8,30 @@ Boîte à outils d'administrateur pour PME : arrivées et départs sur Microsoft
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Ansible](https://img.shields.io/badge/Ansible-EE0000?logo=ansible&logoColor=white)
 
-> **État : en construction (jalon 1 sur 7).** Le squelette et la CI sont en place ; les scripts arrivent jalon par jalon. Le README complet, avec captures et schéma, viendra au dernier jalon.
+> **État : en construction (jalon 4 sur 7).** Les quatre scripts Microsoft 365 sont en place ; la sauvegarde NAS et Ansible arrivent ensuite. Le README complet, avec schéma, viendra au dernier jalon.
+
+![Audit des licences sur le tenant fictif de démonstration](docs/images/license-audit.png)
+
+## Essayer sans tenant
+
+Les deux rapports sont en lecture seule et tournent sur un tenant fictif (`samples/demo-tenant.json`) :
+
+```powershell
+./powershell/scripts/Get-LicenseAudit.ps1 -Demo     # licences achetées / attribuées, comptes désactivés encore licenciés, gaspillage estimé
+./powershell/scripts/Get-SecurityReport.ps1 -Demo   # comptes sans MFA, inactifs, administrateurs globaux, invités
+```
+
+Chaque rapport produit une page HTML (chiffres clés en haut, codes couleur, détail en dessous) et un CSV par tableau dans `reports/`.
+
+Sans licence Microsoft Entra ID P1 ou P2, le rapport de sécurité le signale en tête, marque N/A les chiffres qui en dépendent (MFA, dernière connexion) et produit tout le reste :
+
+![Rapport de sécurité sur un tenant sans Entra ID P1](docs/images/security-report-no-p1.png)
+
+<details><summary>Rapport de sécurité complet (tenant avec P1)</summary>
+
+![Rapport de sécurité complet](docs/images/security-report.png)
+
+</details>
 
 ## Contenu prévu
 
@@ -24,7 +47,9 @@ Tout tourne sans tenant Microsoft réel : la CI simule les appels Graph, et les 
 
 Admin toolkit for small businesses: Microsoft 365 onboarding and offboarding, licence and account-security audits, NAS backup checks and Ubuntu server hardening.
 
-> **Status: work in progress (milestone 1 of 7).** Scaffold and CI are in place; scripts land milestone by milestone.
+> **Status: work in progress (milestone 4 of 7).** The four Microsoft 365 scripts are done; NAS backup checks and Ansible come next.
+
+Try the read-only reports on a fictitious tenant, no Microsoft account needed: `./powershell/scripts/Get-LicenseAudit.ps1 -Demo` and `./powershell/scripts/Get-SecurityReport.ps1 -Demo`. Without an Entra ID P1/P2 licence, the security report says so at the top, marks MFA and sign-in figures N/A and still reports everything else.
 
 - `powershell/`: PowerShell 7 and Microsoft Graph scripts (onboarding, offboarding, licence audit, security report).
 - `python/backup_check/`: backup freshness, size and integrity checks with Nagios-style exit codes.
