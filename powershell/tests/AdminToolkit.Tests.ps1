@@ -14,7 +14,7 @@ Describe 'AdminToolkit module' {
     It 'exports exactly the public functions' {
         Import-Module -Name $script:ManifestPath -Force
         $exported = (Get-Command -Module AdminToolkit).Name | Sort-Object
-        $exported | Should -Be @('Connect-AdminToolkit', 'Connect-AdminToolkitExchange', 'Export-ToolkitReport', 'Get-ToolkitConfig', 'Get-ToolkitRandomPassword', 'Get-ToolkitUserPrincipalName', 'Write-ToolkitLog')
+        $exported | Should -Be @('Connect-AdminToolkit', 'Connect-AdminToolkitExchange', 'Export-ToolkitDashboard', 'Export-ToolkitReport', 'Get-ToolkitConfig', 'Get-ToolkitRandomPassword', 'Get-ToolkitSkuDisplayName', 'Get-ToolkitUserPrincipalName', 'Write-ToolkitLog')
     }
 
     It 'gives every public function a synopsis and an example' {

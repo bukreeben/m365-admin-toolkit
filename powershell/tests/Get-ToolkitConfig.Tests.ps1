@@ -73,6 +73,43 @@ Describe 'Get-ToolkitConfig' {
         { Get-ToolkitConfig -Path (Write-TestConfig $content) } | Should -Throw -ExpectedMessage '*ExchangeOrganization must be a domain*'
     }
 
+    It 'reads optional licence prices and currency' {
+        $content = $script:ValidContent -replace '}\s*$', "    LicensePrices = @{ 'SPB' = 14400; 'O365_BUSINESS_PREMIUM' = 8200.5 }`n    Currency = 'XOF'`n}"
+        $config = Get-ToolkitConfig -Path (Write-TestConfig $content)
+        $config.LicensePrices['SPB'] | Should -Be 14400
+        $config.LicensePrices['O365_BUSINESS_PREMIUM'] | Should -Be 8200.5
+        $config.Currency | Should -Be 'XOF'
+    }
+
+    It 'normalises the currency code to upper case' {
+        $content = $script:ValidContent -replace '}\s*$', "    LicensePrices = @{ 'SPB' = 1 }`n    Currency = 'eur'`n}"
+        (Get-ToolkitConfig -Path (Write-TestConfig $content)).Currency | Should -Be 'EUR'
+    }
+
+    It 'leaves prices and currency empty when they are not set' {
+        $config = Get-ToolkitConfig -Path (Write-TestConfig $script:ValidContent)
+        $config.LicensePrices | Should -BeNullOrEmpty
+        $config.Currency | Should -BeNullOrEmpty
+    }
+
+    It 'requires a currency when prices are set' {
+        $content = $script:ValidContent -replace '}\s*$', "    LicensePrices = @{ 'SPB' = 14400 }`n}"
+        { Get-ToolkitConfig -Path (Write-TestConfig $content) } | Should -Throw -ExpectedMessage '*Currency is required*'
+    }
+
+    It 'rejects a negative or non-numeric price and a bad currency code' {
+        $content = $script:ValidContent -replace '}\s*$', "    LicensePrices = @{ 'SPB' = -1; 'O365_BUSINESS' = 'cheap' }`n    Currency = 'francs'`n}"
+        $err = { Get-ToolkitConfig -Path (Write-TestConfig $content) } | Should -Throw -PassThru
+        $err.Exception.Message | Should -Match ([regex]::Escape("LicensePrices['SPB'] must be a positive number"))
+        $err.Exception.Message | Should -Match ([regex]::Escape("LicensePrices['O365_BUSINESS'] must be a positive number"))
+        $err.Exception.Message | Should -BeLike '*three-letter ISO code*'
+    }
+
+    It 'rejects prices that are not a table' {
+        $content = $script:ValidContent -replace '}\s*$', "    LicensePrices = 14400`n    Currency = 'XOF'`n}"
+        { Get-ToolkitConfig -Path (Write-TestConfig $content) } | Should -Throw -ExpectedMessage '*LicensePrices must be a table*'
+    }
+
     It 'accepts the shipped example file' {
         $example = Join-Path -Path $PSScriptRoot -ChildPath '../config/config.example.psd1'
         { Get-ToolkitConfig -Path $example } | Should -Not -Throw

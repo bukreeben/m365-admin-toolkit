@@ -1,6 +1,6 @@
 @{
     RootModule           = 'AdminToolkit.psm1'
-    ModuleVersion        = '0.2.0'
+    ModuleVersion        = '0.3.0'
     GUID                 = '6b1f3c1e-4d2a-4f8e-9c55-2a7d0e8b9f41'
     Author               = 'Boukari NIKIEMA'
     Copyright            = '(c) 2026 Boukari NIKIEMA. MIT License.'
@@ -10,9 +10,11 @@
     FunctionsToExport    = @(
         'Connect-AdminToolkit'
         'Connect-AdminToolkitExchange'
+        'Export-ToolkitDashboard'
         'Export-ToolkitReport'
         'Get-ToolkitConfig'
         'Get-ToolkitRandomPassword'
+        'Get-ToolkitSkuDisplayName'
         'Get-ToolkitUserPrincipalName'
         'Write-ToolkitLog'
     )

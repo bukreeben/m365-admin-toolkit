@@ -1,0 +1,46 @@
+{
+  "_comment": "Fictitious tenant for -Demo runs and README screenshots. Names, addresses and prices are invented. Dates are given in days before today so the demo never ages.",
+  "tenant": "Contoso Faso (fictitious demo tenant)",
+  "currency": "XOF",
+  "licensePrices": {
+    "O365_BUSINESS_ESSENTIALS": 3900,
+    "O365_BUSINESS_PREMIUM": 8200,
+    "SPB": 14400,
+    "EXCHANGESTANDARD": 2600
+  },
+  "skus": [
+    { "skuPartNumber": "O365_BUSINESS_PREMIUM", "skuId": "sku-0001", "enabled": 15, "consumed": 10, "servicePlans": ["EXCHANGE_S_STANDARD", "SHAREPOINTSTANDARD", "MCOSTANDARD"] },
+    { "skuPartNumber": "SPB", "skuId": "sku-0002", "enabled": 5, "consumed": 5, "servicePlans": ["EXCHANGE_S_STANDARD", "AAD_PREMIUM", "INTUNE_A"] },
+    { "skuPartNumber": "EXCHANGESTANDARD", "skuId": "sku-0003", "enabled": 4, "consumed": 1, "servicePlans": ["EXCHANGE_S_STANDARD"] },
+    { "skuPartNumber": "FLOW_FREE", "skuId": "sku-0004", "enabled": 10000, "consumed": 3, "servicePlans": ["FLOW_P2_VIRAL"] }
+  ],
+  "globalAdmins": [
+    "hamidou.sana@contoso-faso.example",
+    "boris.ilboudo@contoso-faso.example",
+    "estelle.compaore@contoso-faso.example",
+    "admin.legacy@contoso-faso.example",
+    "jean-marie.some@contoso-faso.example"
+  ],
+  "users": [
+    { "displayName": "Aïcha Zoungrana", "userPrincipalName": "aicha.zoungrana@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 900, "lastSignInDaysAgo": 1, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Boris Ilboudo", "userPrincipalName": "boris.ilboudo@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 1200, "lastSignInDaysAgo": 0, "skus": ["SPB"], "mfaRegistered": true },
+    { "displayName": "Clarisse Yaméogo", "userPrincipalName": "clarisse.yameogo@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 700, "lastSignInDaysAgo": 3, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": false },
+    { "displayName": "Daouda Tapsoba", "userPrincipalName": "daouda.tapsoba@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 650, "lastSignInDaysAgo": 132, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Estelle Compaoré", "userPrincipalName": "estelle.compaore@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 1500, "lastSignInDaysAgo": 2, "skus": ["SPB"], "mfaRegistered": true },
+    { "displayName": "Fousseni Bationo", "userPrincipalName": "fousseni.bationo@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 400, "lastSignInDaysAgo": 6, "skus": ["EXCHANGESTANDARD"], "mfaRegistered": false },
+    { "displayName": "Grâce Nikiéma Sorgho", "userPrincipalName": "grace.nikiema-sorgho@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 300, "lastSignInDaysAgo": 1, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Hamidou Sana", "userPrincipalName": "hamidou.sana@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 1600, "lastSignInDaysAgo": 0, "skus": ["SPB"], "mfaRegistered": true },
+    { "displayName": "Inès Kafando", "userPrincipalName": "ines.kafando@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 220, "lastSignInDaysAgo": 4, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Jean-Marie Somé", "userPrincipalName": "jean-marie.some@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 1100, "lastSignInDaysAgo": 9, "skus": ["SPB"], "mfaRegistered": true },
+    { "displayName": "Kadi Ouattara", "userPrincipalName": "kadi.ouattara@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 150, "lastSignInDaysAgo": 2, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Lamine Diallo", "userPrincipalName": "lamine.diallo@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 120, "lastSignInDaysAgo": null, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": false },
+    { "displayName": "Salle de réunion Baobab", "userPrincipalName": "salle.baobab@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 800, "lastSignInDaysAgo": 1, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Ancien compte admin", "userPrincipalName": "admin.legacy@contoso-faso.example", "accountEnabled": true, "userType": "Member", "createdDaysAgo": 2000, "lastSignInDaysAgo": 210, "skus": ["SPB"], "mfaRegistered": false },
+    { "displayName": "Moussa Traoré", "userPrincipalName": "moussa.traore@contoso-faso.example", "accountEnabled": false, "userType": "Member", "createdDaysAgo": 1000, "lastSignInDaysAgo": 75, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Nafi Coulibaly", "userPrincipalName": "nafi.coulibaly@contoso-faso.example", "accountEnabled": false, "userType": "Member", "createdDaysAgo": 600, "lastSignInDaysAgo": 40, "skus": ["O365_BUSINESS_PREMIUM"], "mfaRegistered": true },
+    { "displayName": "Olivier Zida", "userPrincipalName": "olivier.zida@contoso-faso.example", "accountEnabled": false, "userType": "Member", "createdDaysAgo": 900, "lastSignInDaysAgo": 300, "skus": [], "mfaRegistered": true },
+    { "displayName": "Paul Mensah (Cabinet Audit)", "userPrincipalName": "paul.mensah_audit.example#EXT#@contoso-faso.example", "accountEnabled": true, "userType": "Guest", "createdDaysAgo": 200, "lastSignInDaysAgo": 15, "externalUserState": "Accepted", "skus": [], "mfaRegistered": false },
+    { "displayName": "Rokia Keita (Prestataire IT)", "userPrincipalName": "rokia.keita_presta.example#EXT#@contoso-faso.example", "accountEnabled": true, "userType": "Guest", "createdDaysAgo": 45, "lastSignInDaysAgo": null, "externalUserState": "PendingAcceptance", "skus": [], "mfaRegistered": false },
+    { "displayName": "Sébastien Adjovi (Partenaire)", "userPrincipalName": "s.adjovi_partner.example#EXT#@contoso-faso.example", "accountEnabled": true, "userType": "Guest", "createdDaysAgo": 500, "lastSignInDaysAgo": 160, "externalUserState": "Accepted", "skus": [], "mfaRegistered": false }
+  ]
+}
