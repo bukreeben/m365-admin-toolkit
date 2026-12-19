@@ -27,7 +27,10 @@ jobs:
       - name: PSScriptAnalyzer
         shell: pwsh
         run: |
-          $results = Invoke-ScriptAnalyzer -Path ./powershell -Recurse -Settings ./powershell/PSScriptAnalyzerSettings.psd1
+          $analyse = { Invoke-ScriptAnalyzer -Path ./powershell -Recurse -Settings ./powershell/PSScriptAnalyzerSettings.psd1 -ErrorAction Stop }
+          # PSScriptAnalyzer itself sometimes crashes on the runner (NullReferenceException,
+          # not a finding; every file analyses cleanly on its own): retry once before failing.
+          $results = try { & $analyse } catch { Write-Warning "PSScriptAnalyzer crashed: $($_.Exception.Message). Retrying once."; & $analyse }
           $results | Format-Table -AutoSize
           if ($results | Where-Object Severity -in 'Error', 'Warning') { exit 1 }
       - name: Pester
