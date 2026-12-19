@@ -7,7 +7,12 @@
     Description          = 'Shared helpers for the m365-admin-toolkit scripts: certificate-based Microsoft Graph connection, timestamped logging, CSV/HTML export.'
     PowerShellVersion    = '7.2'
     CompatiblePSEditions = @('Core')
-    FunctionsToExport    = @()
+    FunctionsToExport    = @(
+        'Connect-AdminToolkit'
+        'Export-ToolkitReport'
+        'Get-ToolkitConfig'
+        'Write-ToolkitLog'
+    )
     CmdletsToExport      = @()
     VariablesToExport    = @()
     AliasesToExport      = @()
