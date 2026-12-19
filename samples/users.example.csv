@@ -1,0 +1,11 @@
+FirstName,LastName,Department,JobTitle,UsageLocation,License,Groups
+Aïcha,Zoungrana,Finance,Comptable,BF,O365_BUSINESS_PREMIUM,Tous les collaborateurs;Finance
+Boris,Ilboudo,Informatique,Technicien support,BF,SPB,Tous les collaborateurs;Informatique
+Clarisse,Yaméogo,Ressources humaines,Chargée RH,BF,O365_BUSINESS_PREMIUM,Tous les collaborateurs;RH
+Daouda,Tapsoba,Commercial,Commercial terrain,BF,O365_BUSINESS_ESSENTIALS,Tous les collaborateurs;Commercial
+Estelle,Compaoré,Direction,Assistante de direction,BF,O365_BUSINESS_PREMIUM,Tous les collaborateurs;Direction
+Fousseni,Bationo,Logistique,Magasinier,BF,O365_BUSINESS_ESSENTIALS,Tous les collaborateurs
+Grâce,Nikiéma Sorgho,Marketing,Chargée de communication,BF,O365_BUSINESS_PREMIUM,Tous les collaborateurs;Marketing
+Hamidou,Sana,Informatique,Administrateur systèmes,BF,SPB,Tous les collaborateurs;Informatique
+Inès,Kafando,Finance,Contrôleuse de gestion,CI,O365_BUSINESS_PREMIUM,Tous les collaborateurs;Finance
+Jean-Marie,Somé,Commercial,Responsable des ventes,SN,SPB,Tous les collaborateurs;Commercial

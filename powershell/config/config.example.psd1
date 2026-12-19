@@ -13,6 +13,11 @@
     # current user's certificate store and uploaded to the app registration.
     CertificateThumbprint = '0000000000000000000000000000000000000000'
 
+    # Optional. Needed only to convert leavers' mailboxes to shared mailboxes
+    # (Exchange Online). Grant the app the Exchange.ManageAsApp permission and
+    # an Exchange administrator role.
+    # ExchangeOrganization = 'contoso.onmicrosoft.com'
+
     # Optional. Default: <repository>/logs and <repository>/reports
     # LogDirectory        = 'C:\AdminToolkit\logs'
     # ReportDirectory     = 'C:\AdminToolkit\reports'

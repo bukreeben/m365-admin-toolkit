@@ -59,6 +59,20 @@ Describe 'Get-ToolkitConfig' {
         $err.Exception.Message | Should -BeLike '*CertificateThumbprint must be 40 hexadecimal characters*'
     }
 
+    It 'reads the optional Exchange organisation' {
+        $content = $script:ValidContent -replace '}\s*$', "    ExchangeOrganization = 'contoso.onmicrosoft.com'`n}"
+        (Get-ToolkitConfig -Path (Write-TestConfig $content)).ExchangeOrganization | Should -Be 'contoso.onmicrosoft.com'
+    }
+
+    It 'leaves the Exchange organisation empty when it is not set' {
+        (Get-ToolkitConfig -Path (Write-TestConfig $script:ValidContent)).ExchangeOrganization | Should -BeNullOrEmpty
+    }
+
+    It 'rejects an Exchange organisation that is not a domain' {
+        $content = $script:ValidContent -replace '}\s*$', "    ExchangeOrganization = 'contoso'`n}"
+        { Get-ToolkitConfig -Path (Write-TestConfig $content) } | Should -Throw -ExpectedMessage '*ExchangeOrganization must be a domain*'
+    }
+
     It 'accepts the shipped example file' {
         $example = Join-Path -Path $PSScriptRoot -ChildPath '../config/config.example.psd1'
         { Get-ToolkitConfig -Path $example } | Should -Not -Throw
