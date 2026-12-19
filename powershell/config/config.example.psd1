@@ -18,6 +18,11 @@
     # an Exchange administrator role.
     # ExchangeOrganization = 'contoso.onmicrosoft.com'
 
+    # Optional. Monthly price of one licence, by SKU part number, to estimate the
+    # cost of wasted licences in Get-LicenseAudit.ps1. Currency is then required.
+    # LicensePrices        = @{ 'O365_BUSINESS_PREMIUM' = 8200; 'SPB' = 14400 }
+    # Currency             = 'XOF'
+
     # Optional. Default: <repository>/logs and <repository>/reports
     # LogDirectory        = 'C:\AdminToolkit\logs'
     # ReportDirectory     = 'C:\AdminToolkit\reports'

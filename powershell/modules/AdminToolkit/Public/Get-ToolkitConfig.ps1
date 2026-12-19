@@ -61,6 +61,34 @@ function Get-ToolkitConfig {
         $problems.Add('ExchangeOrganization must be a domain such as contoso.onmicrosoft.com')
     }
 
+    # Optional monthly price per licence, used to estimate the cost of wasted licences.
+    $prices = $data['LicensePrices']
+    $currency = ([string] $data['Currency']).Trim().ToUpperInvariant()
+    $licensePrices = $null
+    if ($null -ne $prices) {
+        if ($prices -isnot [System.Collections.IDictionary]) {
+            $problems.Add("LicensePrices must be a table such as @{ 'SPB' = 14400 }")
+        }
+        else {
+            $licensePrices = @{}
+            foreach ($sku in $prices.Keys) {
+                $price = $prices[$sku] -as [decimal]
+                if ($null -eq $price -or $price -lt 0) {
+                    $problems.Add("LicensePrices['$sku'] must be a positive number")
+                }
+                else {
+                    $licensePrices[[string] $sku] = $price
+                }
+            }
+            if (-not $currency) {
+                $problems.Add('Currency is required when LicensePrices is set (for example XOF or EUR)')
+            }
+        }
+    }
+    if ($currency -and $currency -notmatch '^[A-Z]{3}$') {
+        $problems.Add('Currency must be a three-letter ISO code such as XOF or EUR')
+    }
+
     if ($problems.Count) {
         throw "Invalid configuration in '$Path': $($problems -join '; ')."
     }
@@ -71,6 +99,8 @@ function Get-ToolkitConfig {
         ClientId              = [string] $data['ClientId']
         CertificateThumbprint = ([string] $data['CertificateThumbprint']).ToUpperInvariant()
         ExchangeOrganization  = if ($exchangeOrganization) { $exchangeOrganization } else { $null }
+        LicensePrices         = $licensePrices
+        Currency              = if ($currency) { $currency } else { $null }
         LogDirectory          = if ($data['LogDirectory']) { [string] $data['LogDirectory'] } else { Join-Path -Path $root -ChildPath 'logs' }
         ReportDirectory       = if ($data['ReportDirectory']) { [string] $data['ReportDirectory'] } else { Join-Path -Path $root -ChildPath 'reports' }
         Path                  = (Resolve-Path -Path $Path).Path
