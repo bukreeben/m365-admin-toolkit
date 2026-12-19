@@ -7,7 +7,10 @@ param()
 
 $stubs = @{
     'Get-MgSubscribedSku'        = { param([switch] $All) }
-    'Get-MgUser'                 = { param($Filter, $UserId, $Property) }
+    'Get-MgUser'                 = { param([switch] $All, $Filter, $UserId, $Property) }
+    'Get-MgReportAuthenticationMethodUserRegistrationDetail' = { param([switch] $All) }
+    'Get-MgDirectoryRole'        = { param($Filter) }
+    'Get-MgDirectoryRoleMember'  = { param($DirectoryRoleId, [switch] $All) }
     'New-MgUser'                 = { param([switch] $AccountEnabled, $DisplayName, $GivenName, $Surname, $UserPrincipalName, $MailNickname, $UsageLocation, $Department, $JobTitle, $PasswordProfile) }
     'Update-MgUser'              = { param($UserId, [switch] $AccountEnabled) }
     'Set-MgUserLicense'          = { param($UserId, $AddLicenses, $RemoveLicenses) }
@@ -31,7 +34,11 @@ function Write-TestToolkitConfig {
     .SYNOPSIS
         Writes a valid configuration file whose logs and reports go to $Root.
     #>
-    param([Parameter(Mandatory)] [string] $Root)
+    param(
+        [Parameter(Mandatory)] [string] $Root,
+        # Extra psd1 lines, for example "LicensePrices = @{ SPB = 100 }".
+        [string] $Extra = ''
+    )
 
     $path = Join-Path -Path $Root -ChildPath 'config.psd1'
     $content = @"
@@ -42,6 +49,7 @@ function Write-TestToolkitConfig {
     ExchangeOrganization  = 'contoso.onmicrosoft.com'
     LogDirectory          = '$(Join-Path -Path $Root -ChildPath 'logs')'
     ReportDirectory       = '$(Join-Path -Path $Root -ChildPath 'reports')'
+    $Extra
 }
 "@
     Set-Content -Path $path -Value $content -Encoding utf8
